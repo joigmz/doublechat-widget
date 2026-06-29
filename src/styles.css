@@ -1,0 +1,41 @@
+@import 'tailwindcss';
+
+/* Tokens de color del widget. Tailwind v4 los emite en `:root, :host`,
+   por lo que funcionan dentro del Shadow DOM. */
+@theme {
+  --color-background: oklch(0.99 0.004 78);
+  --color-foreground: oklch(0.18 0.014 70);
+  --color-muted: oklch(0.95 0.008 78);
+  --color-muted-foreground: oklch(0.52 0.012 70);
+  --color-border: oklch(0.89 0.008 78);
+
+  /* Color de acento (orbe + burbuja del usuario). Cambia aquí o pasa { accent } a init(). */
+  --color-chat-accent: oklch(0.62 0.13 168);
+}
+
+/* En Tailwind v4 el color de borde por defecto es `currentColor`;
+   lo fijamos al token para que la clase `border` se vea como en la app. */
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+}
+
+/* El orbe usa la animación `spin` vía clase arbitraria, definimos sus keyframes. */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Deslizamiento de los pasos del typing (estilo "ads" que rotan). */
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

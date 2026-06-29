@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DoubleChat — demo</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        margin: 0;
+        padding: 3rem;
+        background: #f4f1ea;
+        color: #222;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Página anfitriona de prueba</h1>
+    <p>El widget DoubleChat aparece flotando abajo a la derecha.</p>
+    <!-- En dev carga el entry directamente; en producción usarías dist/doublechat.js -->
+    <!-- data-id: Chat ID de prueba; dispara GET {VITE_CONFIG_BASE_URL}/{id} -->
+    <script
+      type="module"
+      src="/src/embed.tsx"
+      data-id="fb7b29c0-57b4-42b6-b9ec-728328431179"
+    ></script>
+  </body>
+</html>
